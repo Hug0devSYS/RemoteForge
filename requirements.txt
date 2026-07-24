@@ -1,0 +1,4 @@
+websockets>=16,<17
+mss>=10,<11
+Pillow>=11,<13
+customtkinter>=5.2,<6

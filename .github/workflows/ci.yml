@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Validate Python syntax
+        run: >-
+          python -m py_compile
+          remote_forge.py
+          client/controllers.py
+          client/unified_app.py
+          relay/server.py
+          host/windows_input.py
+          client/keymap.py

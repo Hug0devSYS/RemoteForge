@@ -1,0 +1,11 @@
+HOTFIX DU GÉNÉRATEUR
+
+Cette version n'impose plus Python 3.13.
+BUILD-RELEASE.cmd utilise automatiquement la version de Python accessible avec la commande `py`.
+
+Procédure :
+1. Extraire l'archive dans un nouveau dossier RemoteForge.
+2. Double-cliquer sur BUILD-RELEASE.cmd.
+3. Récupérer les exécutables dans le dossier release.
+
+Si un ancien dossier .buildvenv incomplet existe, supprimez-le avant de relancer.

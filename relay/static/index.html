@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RemoteForge Console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="logo">RF</div><div><strong>RemoteForge</strong><span>Console technicien</span></div></div>
+      <div class="security-card"><span class="security-dot"></span><div><strong>Consentement obligatoire</strong><p>L'écran reste bloqué jusqu'à l'accord local.</p></div></div>
+      <nav><a class="active">Assistance à distance</a><a>Journal local</a><a>Documentation</a></nav>
+      <div class="sidebar-foot">Version LAN · aucune connexion cachée</div>
+    </aside>
+
+    <main>
+      <header>
+        <div><p class="eyebrow">REMOTE OPERATIONS</p><h1>Console d'assistance</h1></div>
+        <div id="connection-pill" class="pill idle"><span></span><b>Déconnecté</b></div>
+      </header>
+
+      <section class="connect-card" id="connect-card">
+        <div>
+          <p class="eyebrow">CONNEXION TEMPORAIRE</p>
+          <h2>Rejoindre une session autorisée</h2>
+          <p>Demandez à l'utilisateur distant d'ouvrir RemoteForge Host et de vous communiquer son code à six chiffres.</p>
+        </div>
+        <form id="connect-form">
+          <label for="session-code">Code de session</label>
+          <div class="input-row">
+            <input id="session-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code" required>
+            <button type="submit">Demander l'accès</button>
+          </div>
+          <small>Le contrôle ne commence qu'après validation sur le PC distant.</small>
+        </form>
+      </section>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><p class="eyebrow">SESSION ACTIVE</p><h2 id="session-title">Aucun poste connecté</h2></div>
+          <div class="actions"><span id="latency">En attente</span><button id="disconnect" class="danger" disabled>Déconnecter</button></div>
+        </div>
+
+        <div id="screen-frame" class="screen-frame" tabindex="0" aria-label="Écran distant">
+          <img id="remote-screen" alt="Écran distant">
+          <div id="screen-placeholder" class="placeholder">
+            <div class="placeholder-icon">⌁</div>
+            <h3>Écran distant indisponible</h3>
+            <p>Entrez un code de session puis attendez l'autorisation de l'utilisateur.</p>
+          </div>
+          <div id="consent-overlay" class="consent-overlay hidden">
+            <div class="loader"></div>
+            <h3>Autorisation demandée</h3>
+            <p>L'utilisateur distant doit accepter la connexion sur son écran.</p>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <article><span>Contrôle</span><strong id="control-status">Désactivé</strong></article>
+          <article><span>Flux écran</span><strong id="stream-status">Inactif</strong></article>
+          <article><span>Session</span><strong id="session-status">Non démarrée</strong></article>
+        </div>
+      </section>
+
+      <section class="notice"><strong>Usage autorisé uniquement.</strong> RemoteForge est conçu pour l'assistance avec accord explicite. Aucun mode furtif, aucun accès permanent et aucun transfert de fichiers ne sont inclus.</section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
